@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { currentUserId } from '@/app/lib/clerk/server'
 import { createDataClient } from '@/app/lib/supabase/data'
-import { getNumber, getFormattedServices } from '@/app/lib/sms-activate'
+import { getNumber, getFormattedServices, setStatus } from '@/app/lib/sms-activate'
+import { OTP_WINDOW_MS } from '@/app/lib/otp-settlement'
 
 export async function POST(request: NextRequest) {
   try {
@@ -59,10 +60,12 @@ export async function POST(request: NextRequest) {
 
     const walletData = walletResult as unknown as { success: boolean; error?: string }
     if (!walletData?.success) {
+      // We already hold the number with the provider; release it so we aren't charged for it.
+      await setStatus(result.activationId.toString(), 'CANCELLED')
       return NextResponse.json({ error: walletData?.error || 'Payment failed' }, { status: 400 })
     }
 
-    const { data: otpRequest } = await supabase
+    const { data: otpRequest, error: insertError } = await supabase
       .from('otp_requests')
       .insert({
         user_id: userId,
@@ -77,8 +80,19 @@ export async function POST(request: NextRequest) {
       .select()
       .single()
 
+    if (insertError || !otpRequest) {
+      // The wallet was charged but the order couldn't be saved: release the number and pay the user back.
+      await setStatus(result.activationId.toString(), 'CANCELLED')
+      await supabase.rpc('refund_wallet', {
+        p_user_id: userId,
+        p_amount: basePrice,
+        p_description: `Refund: ${serviceName || service} order could not be completed`,
+      })
+      return NextResponse.json({ error: 'We could not complete that order. Your wallet has been refunded.' }, { status: 500 })
+    }
+
     // Referral commission via atomic RPC
-    if (referralData && otpRequest) {
+    if (referralData) {
       const commission = Math.round((basePrice * referralData.commission_percent) / 100)
       await supabase.rpc('transfer_commission', {
         p_influencer_id: referralData.influencer_id,
@@ -90,7 +104,14 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      id: otpRequest?.id,
+      request: {
+        id: otpRequest.id,
+        status: 'pending',
+        phone_number: otpRequest.phone_number,
+        amount_paid: otpRequest.amount_paid,
+        expiresAt: new Date(new Date(otpRequest.created_at).getTime() + OTP_WINDOW_MS).toISOString(),
+      },
+      id: otpRequest.id,
       phoneNumber: result.phoneNumber,
       amountCharged: basePrice,
       discount,

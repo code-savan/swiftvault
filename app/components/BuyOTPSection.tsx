@@ -112,14 +112,19 @@ export function BuyOTPSection({ walletBalance, referralDiscount, onPurchaseSucce
           const data = await response.json()
 
           if (data.status === 'received' && data.otp) {
-            setActiveRequest(data)
+            setActiveRequest((prev: typeof activeRequest) => ({ ...prev, ...data }))
             setPolling(false)
             toast.success('OTP received!')
             clearInterval(interval)
           } else if (data.status === 'failed' || data.status === 'timeout') {
             setActiveRequest(null)
             setPolling(false)
-            toast.error('Failed to receive OTP')
+            if (data.refunded) {
+              toast.error(`No code arrived, so we cancelled the number. ₦${Number(data.amountRefunded || 0).toLocaleString()} is back in your wallet.`)
+              onPurchaseSuccess()
+            } else {
+              toast.error('No code arrived for this number.')
+            }
             clearInterval(interval)
           }
         } catch (error) {
@@ -131,7 +136,8 @@ export function BuyOTPSection({ walletBalance, referralDiscount, onPurchaseSucce
     return () => {
       if (interval) clearInterval(interval)
     }
-  }, [activeRequest])
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeRequest?.id, activeRequest?.status])
 
   const handleBuyOTP = async () => {
     if (!selectedService) {

@@ -244,11 +244,11 @@ export function FinalCta() {
   return (
     <section className="bg-white pb-24 sm:pb-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div ref={ref} className="sv-noise relative isolate overflow-hidden rounded-[36px] bg-[linear-gradient(120deg,#3A2FA0_0%,#6C63FF_45%,#FF5B23_100%)] px-6 pt-14 text-white sm:px-12 sm:pt-16 lg:flex lg:min-h-[480px] lg:items-center lg:pt-0">
+        <div ref={ref} className="sv-noise relative isolate grid items-center gap-12 overflow-hidden rounded-[36px] bg-[linear-gradient(120deg,#3A2FA0_0%,#6C63FF_45%,#FF5B23_100%)] px-6 py-14 text-white sm:px-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:gap-10 lg:py-20">
           <svg aria-hidden="true" className="sv-spin-slow pointer-events-none absolute -right-40 -top-40 -z-10 h-[640px] w-[640px] text-white" viewBox="0 0 640 640" fill="none">
             {[310, 250, 190, 130].map((r, i) => <circle key={r} cx="320" cy="320" r={r} stroke="currentColor" strokeOpacity={0.12} strokeDasharray={i % 2 ? "3 12" : undefined} />)}
           </svg>
-          <div className="relative z-10 max-w-xl lg:py-16">
+          <div className="relative z-10 max-w-xl">
             <h2 className="font-display text-[clamp(36px,5.4vw,64px)] font-bold leading-[0.98] tracking-[-0.045em]">
               Stop asking friends abroad to pay for you.
             </h2>
@@ -260,10 +260,17 @@ export function FinalCta() {
               <a href="#roadmap" className="focus-ring inline-flex h-12 items-center rounded-2xl px-6 text-[14px] font-semibold text-white ring-1 ring-white/40 hover:bg-white/10 font-display tracking-[-0.01em]">See the roadmap</a>
             </div>
           </div>
-          <div className="relative mt-12 flex h-[340px] justify-center overflow-hidden lg:absolute lg:bottom-0 lg:right-16 lg:mt-0 lg:h-[440px]">
-            <motion.div initial={{ y: 120 }} whileInView={{ y: 0 }} viewport={{ once: true }} transition={{ type: "spring", stiffness: 70, damping: 18 }} className="pt-4">
-              <div className="-rotate-[5deg]">
-                <Phone scale={0.92}><WalletScreen playing={on} /></Phone>
+          <div className="relative z-10 flex justify-center lg:pr-6">
+            <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[380px] w-[380px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/25 blur-[80px]" />
+            <motion.div
+              initial={{ y: 60, opacity: 0, rotate: 0 }}
+              whileInView={{ y: 0, opacity: 1, rotate: -4 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ type: "spring", stiffness: 70, damping: 18 }}
+              className="relative"
+            >
+              <div className="sv-float" style={{ animationDuration: "7s" }}>
+                <Phone scale={0.8}><WalletScreen playing={on} /></Phone>
               </div>
             </motion.div>
           </div>
