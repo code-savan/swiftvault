@@ -10,6 +10,84 @@
   font-style: normal;
 }
 
+@font-face {
+  font-family: 'Technor';
+  src: url('/fonts/technor/technor-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Technor';
+  src: url('/fonts/technor/technor-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Technor';
+  src: url('/fonts/technor/technor-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Technor';
+  src: url('/fonts/technor/technor-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('/fonts/synonym/synonym-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('/fonts/synonym/synonym-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('/fonts/synonym/synonym-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Synonym';
+  src: url('/fonts/synonym/synonym-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Array';
+  src: url('/fonts/array/array-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Array';
+  src: url('/fonts/array/array-600.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Array';
+  src: url('/fonts/array/array-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme inline {
   --font-satoshi: 'Satoshi', system-ui, sans-serif;
 
@@ -26,6 +104,24 @@
   --color-danger: #EF4444;
   --color-warning: #F59E0B;
   --color-info: #3B82F6;
+
+  /* Landing + auth brand tokens */
+  --font-display: 'Technor', 'Satoshi', system-ui, sans-serif;
+  --font-body: 'Synonym', 'Satoshi', system-ui, sans-serif;
+  --font-code: 'Array', ui-monospace, monospace;
+  --color-ink: #14163F;
+  --color-ink-2: #1F2260;
+  --color-paper: #F4F5F9;
+  --color-signal: #FF5B23;
+  --color-signal-hover: #E94A14;
+  --color-haze: #A9B4FF;
+  --color-live: #12B76A;
+  --color-night: #090A20;
+  --color-iris: #6C63FF;
+  --color-sky: #1FB6E0;
+  --color-rose: #FF4D8D;
+  --color-sun: #FFB020;
+  --color-mint: #34E0A1;
 }
 
 html {
@@ -77,4 +173,83 @@ body {
   a[aria-disabled="true"] {
     cursor: not-allowed;
   }
+}
+
+/* Landing + auth helpers */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-code { font-family: var(--font-code); font-feature-settings: "tnum"; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@keyframes sv-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.sv-blink { animation: sv-blink 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-blink { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Landing motion ---------- */
+@keyframes sv-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.sv-marquee { animation: sv-marquee var(--sv-marquee-duration, 40s) linear infinite; }
+.sv-marquee-paused:hover .sv-marquee { animation-play-state: paused; }
+
+@keyframes sv-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.sv-float { animation: sv-float 6s ease-in-out infinite; }
+
+@keyframes sv-aurora {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(6%, -4%, 0) scale(1.08); }
+  66% { transform: translate3d(-5%, 5%, 0) scale(0.96); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.sv-aurora { animation: sv-aurora 18s ease-in-out infinite; will-change: transform; }
+
+@keyframes sv-flow-x { from { left: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { left: 100%; opacity: 0; } }
+@keyframes sv-flow-y { from { top: 0%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } to { top: 100%; opacity: 0; } }
+.sv-flow-x { animation: sv-flow-x 2.4s cubic-bezier(.5,0,.5,1) infinite; }
+.sv-flow-y { animation: sv-flow-y 2.4s cubic-bezier(.5,0,.5,1) infinite; }
+
+@keyframes sv-ping { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.4); opacity: 0; } }
+.sv-ping { animation: sv-ping 1.8s cubic-bezier(0,0,.2,1) infinite; }
+
+@keyframes sv-spin-slow { to { transform: rotate(360deg); } }
+.sv-spin-slow { animation: sv-spin-slow 60s linear infinite; }
+
+.sv-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.sv-grid-ink {
+  background-image:
+    linear-gradient(rgba(20,22,63,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20,22,63,0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.sv-hatch {
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 9px);
+}
+.sv-noise::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .06; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes sv-breathe { 0%,100% { opacity: .28; transform: scale(1); } 50% { opacity: .55; transform: scale(1.12); } }
+.sv-breathe { animation: sv-breathe 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-breathe,
+  .sv-marquee, .sv-float, .sv-aurora, .sv-flow-x, .sv-flow-y, .sv-ping, .sv-spin-slow { animation: none !important; }
 }

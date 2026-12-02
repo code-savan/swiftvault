@@ -3,22 +3,24 @@ import "./globals.css";
 import { Toaster } from "sonner";
 import { ClerkProvider } from "@clerk/nextjs";
 
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://swiftvult.com'
 
 export const metadata: Metadata = {
   title: {
-    default: "SwiftVult — Nigeria's Digital Vault | OTP, AI, Virtual Cards & More",
+    default: "SwiftVult: verification numbers, eSIMs, gift cards and bills, paid in Naira",
     template: "%s | SwiftVult",
   },
   description:
-    "Nigeria's all-in-one digital vault. Access OTP verification, AI models (ChatGPT, Claude, Midjourney), virtual dollar cards, US residency, creator tools, and developer APIs — all billed in Naira. No international card needed.",
+    "SwiftVult is one Naira wallet for OTP verification numbers, travel eSIMs, Netflix, Spotify and Apple gift cards, airtime, data and bills. Top up by bank transfer. No dollar card needed. Opening soon.",
   keywords: [
     "Nigeria digital vault",
     "OTP verification Nigeria",
-    "AI access Nigeria",
-    "virtual dollar card Nigeria",
-    "digital residency",
-    "creator tools",
+    "virtual number Nigeria",
+    "eSIM Nigeria",
+    "pay Netflix in Naira",
+    "buy airtime and data",
+    "electricity token online",
     "Naira payments",
     "virtual numbers",
     "SwiftVult",
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SwiftVult — Nigeria's Digital Vault",
     description:
-      "Access OTP verification, AI models, virtual dollar cards, US residency, creator tools, and developer APIs — all billed in Naira.",
+      "Verification numbers, travel eSIMs, gift cards and bills, all from one Naira wallet. Opening soon.",
     url: "/",
     siteName: "SwiftVult",
     type: "website",
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SwiftVult — Nigeria's Digital Vault",
     description:
-      "Access OTP verification, AI models, virtual dollar cards, US residency, creator tools, and developer APIs — all billed in Naira.",
+      "Verification numbers, travel eSIMs, gift cards and bills, all from one Naira wallet. Opening soon.",
     images: ["/link-preview.png"],
   },
   robots: {

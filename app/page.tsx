@@ -1,16 +1,13 @@
 import { currentUserId } from '@/app/lib/clerk/server'
 import { redirect } from 'next/navigation'
-import { HeroSection } from '@/app/components/blocks/hero-section'
-import { ServicesSection } from '@/app/components/blocks/services-section'
-import { WalletStorySection } from '@/app/components/blocks/wallet-story-section'
-import { MetricsSection } from '@/app/components/blocks/metrics-section'
-import { FeaturesSection } from '@/app/components/blocks/features-section'
-import { MoatSection } from '@/app/components/blocks/moat-section'
-import { TestimonialsSection } from '@/app/components/blocks/testimonials-section'
-import { PricingSection } from '@/app/components/blocks/pricing-section'
-import { FaqSection } from '@/app/components/blocks/faq-section'
-import { CtaSection } from '@/app/components/blocks/cta-section'
-import { FooterSection } from '@/app/components/blocks/footer-section'
+import { MotionRoot } from '@/app/components/landing/motion-root'
+import { DevBanner, SiteNav } from '@/app/components/landing/site-nav'
+import { Hero, WalletShowcase } from '@/app/components/landing/hero'
+import { Story } from '@/app/components/landing/story'
+import { Bento } from '@/app/components/landing/bento'
+import { Moment } from '@/app/components/landing/moment'
+import { Trust } from '@/app/components/landing/trust'
+import { Pricing, Roadmap, Faq, FinalCta, SiteFooter } from '@/app/components/landing/sections'
 
 export default async function LandingPage() {
   const userId = await currentUserId()
@@ -20,18 +17,27 @@ export default async function LandingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f8f4]">
-      <HeroSection />
-      <ServicesSection />
-      <WalletStorySection />
-      <MetricsSection />
-      <FeaturesSection />
-      <MoatSection />
-      <TestimonialsSection />
-      <PricingSection />
-      <FaqSection />
-      <CtaSection />
-      <FooterSection />
-    </div>
+    <MotionRoot>
+      <div className="font-body min-h-screen bg-[var(--color-night)] text-[var(--color-ink)]">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-[14px]">
+          Skip to content
+        </a>
+        <DevBanner />
+        <SiteNav />
+        <main id="main">
+          <Hero />
+          <WalletShowcase />
+          <Story />
+          <Moment />
+          <Bento />
+          <Trust />
+          <Pricing />
+          <Roadmap />
+          <Faq />
+          <FinalCta />
+        </main>
+        <SiteFooter />
+      </div>
+    </MotionRoot>
   )
 }
